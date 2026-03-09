@@ -1,0 +1,2 @@
+# techcorp-simulator
+Gra decyzyjna
