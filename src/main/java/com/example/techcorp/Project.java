@@ -32,7 +32,6 @@ public class Project {
     public void start() {
         if (status == ProjectStatus.PLANNED) {
             status = ProjectStatus.IN_PROGRESS;
-            // Ćwiczenie 4: Komunikat o zmianie statusu
             System.out.println("[STATUS] Project '" + name + "' started (IN_PROGRESS).");
         }
     }
@@ -40,21 +39,17 @@ public class Project {
     public void cancel() {
         if (status != ProjectStatus.FINISHED) {
             status = ProjectStatus.CANCELLED;
-            // Ćwiczenie 4: Komunikat o zmianie statusu
             System.out.println("[STATUS] Project '" + name + "' cancelled (CANCELLED).");
         }
     }
 
-    // Ćwiczenie 1: Nowa metoda putOnHold()
     public void putOnHold() {
         if (status == ProjectStatus.IN_PROGRESS) {
             status = ProjectStatus.ON_HOLD;
-            // Ćwiczenie 4: Komunikat o zmianie statusu
             System.out.println("[STATUS] Project '" + name + "' put on hold (ON_HOLD).");
         }
     }
 
-    // Ćwiczenie 2: Nowa metoda resume()
     public void resume() {
         if (status == ProjectStatus.ON_HOLD) {
             status = ProjectStatus.IN_PROGRESS;
@@ -75,7 +70,6 @@ public class Project {
         if (progress >= requiredWork) {
             progress = requiredWork;
             status = ProjectStatus.FINISHED;
-            // Ćwiczenie 4: Komunikat o zmianie statusu
             System.out.println("[STATUS] Project '" + name + "' finished (FINISHED).");
         }
     }

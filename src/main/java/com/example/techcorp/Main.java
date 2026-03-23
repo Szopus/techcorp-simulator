@@ -23,30 +23,24 @@ public class Main {
         System.out.println("=== INITIAL STATE ===");
         company.showStatus();
 
-        // 1. Start projektu
         mobileApp.start();
 
-        // 2. Pierwsza tura pracy
         System.out.println("\n--- TURN 1 ---");
         mobileApp.workOneTurn();
         company.showStatus();
 
-        // 3. Wstrzymanie projektu (Ćwiczenie 1 + 4)
         System.out.println("\n--- PUTTING ON HOLD ---");
         mobileApp.putOnHold();
         company.showStatus();
 
-        // 4. Próba pracy podczas wstrzymania (nic nie powinno się zmienić)
         System.out.println("\n--- TURN 2 (ON HOLD) ---");
         mobileApp.workOneTurn();
         company.showStatus();
 
-        // 5. Wznowienie projektu (Ćwiczenie 2 + 4)
         System.out.println("\n--- RESUMING ---");
         mobileApp.resume();
         company.showStatus();
 
-        // 6. Kontynuacja pracy aż do zakończenia
         int turn = 3;
         while (!mobileApp.isFinished()) {
             System.out.println("\n--- TURN " + turn + " ---");
