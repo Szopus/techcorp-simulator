@@ -1,55 +1,60 @@
 package com.example.techcorp;
 
 public class Main {
+
     public static void main(String[] args) {
-        // Tworzymy firmę
-        Company company = new Company("TechCorp", 50000);
+        Company company = new Company("TechCorp", 50_000);
 
-        // Tworzymy pracowników 
-        Employee anna = new Employee("Anna", 8, 7000);
-        Employee piotr = new Employee("Piotr", 6, 6500);
-        Employee ewa = new Employee("Ewa", 5, 6000);
+        Employee anna = new Developer("Anna", 9, 8_000);
+        Employee piotr = new Tester("Piotr", 6, 6_500);
+        Employee ewa = new Manager("Ewa", 7, 9_000);
 
-        // Zatrudniamy ich w firmie
         company.hire(anna);
         company.hire(piotr);
         company.hire(ewa);
 
-        // Tworzymy PIERWSZY projekt 
-        Project project1 = new Project("Mobile App", 50);
-        project1.addEmployee(anna);
-        project1.addEmployee(ewa);
+        Project mobileApp = new Project("Mobile App", 30);
+        mobileApp.addEmployee(anna);
+        mobileApp.addEmployee(piotr);
+        mobileApp.addEmployee(ewa);
 
-        // Tworzymy DRUGI projekt 
-        Project project2 = new Project("Website", 20);
-        project2.addEmployee(piotr);
+        company.startProject(mobileApp);
 
-        // Dodajemy oba projekty do firmy
-        company.startProject(project1);
-        company.startProject(project2);
-
-        // Stan początkowy
-        System.out.println("Stan początkowy:");
+        System.out.println("=== INITIAL STATE ===");
         company.showStatus();
 
-        // SYMULACJA Z PĘTLĄ 
-        int turns = 0;
-        int maxTurns = 100; 
+        // 1. Start projektu
+        mobileApp.start();
 
-        System.out.println("\n=== ROZPOCZĘCIE SYMULACJI ===");
-        
-        while (!project1.isFinished() && turns < maxTurns) {
-            turns++;
-            project1.workOneTurn();
-            project2.workOneTurn();
-            
-            System.out.println("\n--- Tura " + turns + " ---");
+        // 2. Pierwsza tura pracy
+        System.out.println("\n--- TURN 1 ---");
+        mobileApp.workOneTurn();
+        company.showStatus();
+
+        // 3. Wstrzymanie projektu (Ćwiczenie 1 + 4)
+        System.out.println("\n--- PUTTING ON HOLD ---");
+        mobileApp.putOnHold();
+        company.showStatus();
+
+        // 4. Próba pracy podczas wstrzymania (nic nie powinno się zmienić)
+        System.out.println("\n--- TURN 2 (ON HOLD) ---");
+        mobileApp.workOneTurn();
+        company.showStatus();
+
+        // 5. Wznowienie projektu (Ćwiczenie 2 + 4)
+        System.out.println("\n--- RESUMING ---");
+        mobileApp.resume();
+        company.showStatus();
+
+        // 6. Kontynuacja pracy aż do zakończenia
+        int turn = 3;
+        while (!mobileApp.isFinished()) {
+            System.out.println("\n--- TURN " + turn + " ---");
+            mobileApp.workOneTurn();
             company.showStatus();
+            turn++;
         }
 
-        // Podsumowanie
-        System.out.println("\n=== KONIEC SYMULACJI ===");
-        System.out.println("Projekt '" + project1.getName() + "' zakończył się po " + turns + " turach.");
-        System.out.println("Finalny postęp: " + project1.getProgress() + "/" + project1.getRequiredWork());
+        System.out.println("\nProject '" + mobileApp.getName() + "' completed.");
     }
 }

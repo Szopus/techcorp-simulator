@@ -1,58 +1,101 @@
 package com.example.techcorp;
 
-// Importy kolekcji potrzebne do przechowywania list pracowników i projektów
 import java.util.ArrayList;
 import java.util.List;
 
-// Klasa domenowa reprezentująca firmę
-// Pełni rolę kontenera agregującego pracowników i projekty
 public class Company {
-    // Pola prywatne
+
     private String name;
     private double cash;
-    // Agregacja: firma "posiada" listę pracowników i projektów
     private List<Employee> employees;
     private List<Project> projects;
 
-    // Konstruktor zapewnia poprawną inicjalizację obiektu
     public Company(String name, double cash) {
+        validateName(name);
+        validateCash(cash);
+
         this.name = name;
         this.cash = cash;
         this.employees = new ArrayList<>();
         this.projects = new ArrayList<>();
     }
 
-    // Metoda biznesowa: zatrudnianie pracownika
     public void hire(Employee employee) {
+        if (employee == null) {
+            throw new IllegalArgumentException("Employee cannot be null.");
+        }
         employees.add(employee);
     }
 
-    // Metoda biznesowa: rozpoczęcie nowego projektu przez firmę
     public void startProject(Project project) {
+        if (project == null) {
+            throw new IllegalArgumentException("Project cannot be null.");
+        }
         projects.add(project);
     }
 
-    // Metoda pomocnicza do wyświetlania stanu firmy w konsoli
     public void showStatus() {
         System.out.println("=== COMPANY STATUS ===");
         System.out.println(" Name: " + name);
         System.out.println(" Cash: " + cash);
         System.out.println(" Employees: " + employees.size());
         System.out.println(" Projects: " + projects.size());
+        System.out.println();
 
-        // Iteracja po wszystkich projektach i wyświetlenie ich postępów
-        for (Project project : projects) {
-            System.out.println(
-                " Project: " + project.getName() +
-                ", progress: " + project.getProgress() + "/" + project.getRequiredWork() +
-                ", finished: " + project.isFinished()
-            );
+        if (employees.isEmpty()) {
+            System.out.println("No employees hired yet.");
+        } else {
+            System.out.println(" Employees:");
+            for (Employee employee : employees) {
+                System.out.println(" - " + employee.getClass().getSimpleName()
+                        + ": " + employee.getName()
+                        + " | skill: " + employee.getSkill()
+                        + " | salary: " + employee.getSalary());
+            }
+        }
+
+        System.out.println();
+
+        if (projects.isEmpty()) {
+            System.out.println("No active projects.");
+        } else {
+            System.out.println(" Projects:");
+            for (Project project : projects) {
+                System.out.println(" - " + project.getName()
+                        + " | status: " + project.getStatus()
+                        + " | progress: " + project.getProgress() + "/" + project.getRequiredWork()
+                        + " | finished: " + project.isFinished());
+            }
+        }
+
+        System.out.println("======================");
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getCash() {
+        return cash;
+    }
+
+    public List<Employee> getEmployees() {
+        return employees;
+    }
+
+    public List<Project> getProjects() {
+        return projects;
+    }
+
+    private void validateName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Company name cannot be null or blank.");
         }
     }
 
-    // Gettery pozwalają na odczyt stanu obiektu z zewnątrz
-    public String getName() { return name; }
-    public double getCash() { return cash; }
-    public List<Employee> getEmployees() { return employees; }
-    public List<Project> getProjects() { return projects; }
+    private void validateCash(double cash) {
+        if (cash < 0) {
+            throw new IllegalArgumentException("Company cash cannot be negative.");
+        }
+    }
 }
