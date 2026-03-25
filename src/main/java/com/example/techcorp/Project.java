@@ -8,7 +8,7 @@ public class Project {
     private String name;
     private int requiredWork;
     private int progress;
-    private List<Employee> team;
+    private List<Workable> team;
     private ProjectStatus status;
 
     public Project(String name, int requiredWork) {
@@ -22,11 +22,11 @@ public class Project {
         this.status = ProjectStatus.PLANNED;
     }
 
-    public void addEmployee(Employee employee) {
-        if (employee == null) {
-            throw new IllegalArgumentException("Employee cannot be null.");
+    public void addWorker(Workable workable) {
+        if (workable == null) {
+            throw new IllegalArgumentException("Worker cannot be null.");
         }
-        team.add(employee);
+        team.add(workable);
     }
 
     public void start() {
@@ -53,7 +53,6 @@ public class Project {
     public void resume() {
         if (status == ProjectStatus.ON_HOLD) {
             status = ProjectStatus.IN_PROGRESS;
-            // Ćwiczenie 4: Komunikat o zmianie statusu
             System.out.println("[STATUS] Project '" + name + "' resumed (IN_PROGRESS).");
         }
     }
@@ -63,8 +62,8 @@ public class Project {
             return;
         }
 
-        for (Employee employee : team) {
-            progress += employee.work();
+        for (Workable workable : team) {
+            progress += workable.work();
         }
 
         if (progress >= requiredWork) {
@@ -90,7 +89,7 @@ public class Project {
         return progress;
     }
 
-    public List<Employee> getTeam() {
+    public List<Workable> getTeam() {
         return team;
     }
 
